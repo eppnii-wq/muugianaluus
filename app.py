@@ -125,3 +125,10 @@ if not f.empty:
         st.plotly_chart(fig,use_container_width=True,config={'displaylogo':False,'scrollZoom':True})
 else:
     st.info('Graafikute kuvamiseks on vaja sobivaid müügikirjeid.')
+with st.sidebar.expander("Tehniline info"):
+    st.write("Streamlit:", st.__version__)
+    st.write("Pandas:", pd.__version__)
+
+    import plotly
+    st.write("Plotly:", plotly.__version__)
+    

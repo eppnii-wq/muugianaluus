@@ -131,4 +131,9 @@ with st.sidebar.expander("Tehniline info"):
 
     import plotly
     st.write("Plotly:", plotly.__version__)
-    
+    import plotly
+
+with st.sidebar.expander("Tehniline info"):
+    st.write("Streamlit:", st.__version__)
+    st.write("Pandas:", pd.__version__)
+    st.write("Plotly:", plotly.__version__)

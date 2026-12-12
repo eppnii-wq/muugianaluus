@@ -1,38 +1,141 @@
-# Müügiandmete juhtimispaneel
+# Müügiandmete analüüs ja interaktiivne juhtimispaneel
 
-Python, pandas, Streamlit ja Plotly Express. Kolm filtrit, kolm KPI-d ja kolm interaktiivset graafikut.
+## 1. Projekti eesmärk
 
-## Andmeallikas
+Projekti eesmärk on analüüsida müügiandmeid ning luua interaktiivne juhtimispaneel, mis võimaldab jälgida müügitulemusi, kasumlikkust ja müügi ajalist muutumist.
 
-Tegelik andmeallikas on eraldi avaliku GitHubi andmehoidla `muugiandmed` haru `main` fail `muugiandmed_capstone.csv`. 
+Rakendus on loodud Pythonis, kasutades Pandase, Streamliti ja Plotly teeke.
 
-https://raw.githubusercontent.com/eppnii-wq/muugiandmed-data/refs/heads/main/muugiandmed_capstone.csv
+## 2. Avaldatud rakendus
 
-Rakenduse hoidlas olev CSV-fail on algandmete koopia. Juhtimispaneel loeb värskeid andmeid eraldi andmehoidlast.
+Juhtimispaneel on avaldatud Streamlit Community Cloudis.
 
-## Käivitamine
+https://epp-sales-dashboard.streamlit.app
 
-```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
+## 3. Andmeallikas
 
-Pärast edukat testimist kontrolli `python -m pip show streamlit pandas plotly` abil versioone ja asenda requirements.txt kolm rida vastavate täpsete versioonidega (`==`).
+Andmestik sisaldab 620 müügikirjet. Andmed asuvad eraldi GitHubi hoidlas.
 
-## Avaldamine
+Andmehoidla:
+https://github.com/eppnii-wq/muugiandmed-data
 
-Loo eraldi GitHubi rakendushoidla ja laadi sinna neli projektifaili. Community Cloudis vali rakendushoidla, haru main ja app.py. Ava avaldatud link uues brauseriseansis.
+CSV-faili Raw-URL:
+https://raw.githubusercontent.com/eppnii-wq/muugiandmed-data/main/muugiandmed_capstone.csv
 
-## Värskendamine
+Rakendus loeb andmed otse veebiallikast. Kohalikku CSV-faili ei kasutata veebiallika tõrke korral automaatse asendusena.
 
-Aktiivses seansis kontrollitakse allikat iga 15 sekundi järel ilma kešita. SHA-256 räsi muutus käivitab kogu vaate uuesti. Käsitsi saab kasutada nuppu „Värskenda kohe”. Kuvatakse viimane edukas päring ja ridade arv. Vea korral märgitakse viimased korrektsed andmed aegunuks. Kohalikku CSV-d ei kasutata varuallikana. GitHubi vahesalvestus võib muudatust viivitada; suletud brauseriga automaatkontroll ei tööta.
+## 4. Andmete ettevalmistamine
 
-## Kontrollimine
+- CSV-faili importimine Pandase abil.
+- Andmestiku struktuuri ja andmetüüpide kontrollimine.
+- Puuduvate väärtuste kontrollimine.
+- Kuupäevade teisendamine datetime-andmetüübiks.
+- Müügi- ja kasuminäitajate arvutamine.
+- Andmete ettevalmistamine visualiseerimiseks.
 
-- Kontrolli kolme KPI-d ja kolme graafikut kõigi filtritega.
-- Tühjenda mitmikvalik: summad 0, marginaal määramata.
-- Kontrolli poolikut ajavahemikku ja filtrite lähtestamist.
-- Muuda andmehoidla CSV-d ning kontrolli automaatset ja käsitsi värskendamist, valikute säilimist ja kogu perioodi laienemist.
-- Kontrolli võrgu- või vorminguvea teadet.
+## 5. Peamised tulemusnäitajad (KPI)
 
-Valitud detailsus on kuu ja lisafilter tootekategooria. Rakenduse tegelik veebitest ja sõltuvuste fikseerimine on veel tegemata.
+Juhtimispaneel kuvab kolm tulemusnäitajat:
+
+- Müügisumma kokku.
+- Kasum kokku.
+- Kaalutud kasumimarginaal protsentides.
+
+Kasumimarginaal arvutatakse kogukasumi jagamisel kogumüügiga ja tulemuse korrutamisel sajaga. Kui kogumüük on null, on kasumimarginaal määramata.
+
+### Algandmete kokkuvõte
+
+| Näitaja | Väärtus |
+|---|---:|
+| Müügisumma kokku | 1 117 543,96 |
+| Kasum kokku | 160 041,77 |
+| Kasumimarginaal | 14,32% |
+| Müügikirjete arv | 620 |
+
+## 6. Visualiseeringud
+
+Rakendus sisaldab kolme interaktiivset Plotly graafikut:
+
+1. Joongraafik – müügisumma muutumine ajas.
+2. Hajuvusdiagramm – müügisumma ja kasumi vaheline seos.
+3. Tulpdiagramm – müügisummade võrdlus rühmade kaupa.
+
+Graafikud võimaldavad andmeid interaktiivselt uurida.
+
+## 7. Filtrid
+
+Juhtimispaneeli külgribal saab andmeid filtreerida:
+
+- Piirkonna järgi.
+- Ajavahemiku järgi.
+- Tootekategooria järgi.
+
+Vaikimisi kuvatakse kogu andmestik. Ajavahemiku muutmiseks tuleb eemaldada linnuke valiku „Kogu periood” eest.
+
+Sama filtri sees rakendatakse OR-loogikat ning erinevate filtrite vahel AND-loogikat.
+
+Kõik KPI-d ja graafikud põhinevad samal filtreeritud andmestikul.
+
+Nupp „Lähtesta filtrid” taastab algse vaate.
+
+## 8. Andmete automaatne värskendamine
+
+Rakendus kontrollib aktiivse kasutajaseansi ajal andmeallikat iga 15 sekundi järel.
+
+Andmefaili muutuste tuvastamiseks kasutatakse faili sisu räsi ehk hash-väärtust. Muudatuse tuvastamisel värskendatakse juhtimispaneeli.
+
+Andmeid saab värskendada ka käsitsi, vajutades nuppu „Värskenda kohe”.
+
+Rakendus kuvab viimase eduka allikapäringu aja ja laaditud ridade arvu.
+
+Andmeallika tõrke korral kuvatakse kasutajale vastav teavitus.
+
+## 9. Kasutatud tehnoloogiad
+
+- Python
+- Streamlit 1.68.0
+- Pandas 3.1.2
+- Plotly 7.2.0
+- GitHub
+- Streamlit Community Cloud
+
+## 10. Projekti failid
+
+| Fail | Kirjeldus |
+|---|---|
+| app.py | Juhtimispaneeli põhikood |
+| requirements.txt | Kasutatavate Python-teekide täpsed versioonid |
+| README.md | Projekti dokumentatsioon |
+| muugiandmed_capstone.csv | Algandmete koopia |
+
+## 11. Rakenduse käivitamine kohalikus arvutis
+
+Klooni GitHubi hoidla:
+
+    git clone https://github.com/eppnii-wq/muugianaluus.git
+
+Liigu projekti kausta:
+
+    cd muugianaluus
+
+Paigalda vajalikud teegid:
+
+    pip install -r requirements.txt
+
+Käivita rakendus:
+
+    streamlit run app.py
+
+Andmete laadimiseks on vajalik internetiühendus.
+
+## 12. Testimine
+
+Projekti käigus kontrolliti järgmisi funktsioone:
+
+- Piirkonna, tootekategooria ja ajavahemiku filtrid.
+- Mitme filtrivaliku samaaegne kasutamine.
+- Filtrite lähtestamine.
+- KPI-de arvutamine.
+- Graafikute muutumine vastavalt filtritele.
+- Tühjade filtrivalikute käsitlemine.
+- Automaatne andmete vär

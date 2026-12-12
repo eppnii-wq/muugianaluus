@@ -7,7 +7,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-DATA_URL = 'https://raw.githubusercontent.com/eppnii-wq/muugiandmed-data/refs/heads/main/muugiandmed_capstone.csv'
+DATA_URL = 'https://raw.githubusercontent.com/eppnii-wq/muugiandmed-data/refs/heads/main/muugiandmed_capstone_VIGA.csv'
 VEERUD = ['Kuupäev','Piirkond','Tootekategooria','Müügisumma','Kasum','Allahindlus','Kliendisegment']
 st.set_page_config(page_title='Müügiandmete juhtimispaneel', layout='wide')
 st.title('Müügiandmete juhtimispaneel')

@@ -1,0 +1,2 @@
+# muugianaluus
+Interaktiivne müügiandmete juhtimispaneel
